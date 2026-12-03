@@ -188,7 +188,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const heroSlides = document.getElementById("heroSlides");
     if (heroSlides) {
         const slides = heroSlides.querySelectorAll(".hero-slide");
-        if (slides.length > 1 && (forceMotion || !window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        if (slides.length > 1) {
             let current = 0;
             window.setInterval(() => {
                 if (document.hidden) return;
@@ -205,9 +205,7 @@ document.addEventListener("DOMContentLoaded", function () {
     /* ============================
        CARD SPOTLIGHT + HERO PARALLAX
     ============================ */
-    const prefersReducedMotion = !forceMotion && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (!prefersReducedMotion) {
+    if (document.querySelector(".project-card, .news-card, #heroStage")) {
         document.querySelectorAll(".project-card, .news-card").forEach(card => {
             card.classList.add("spotlight");
             card.addEventListener("pointermove", event => {

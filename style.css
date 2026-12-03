@@ -1827,13 +1827,6 @@ section.py-5 {
 .project-card > *,
 .news-card > * { position: relative; z-index: 1; }
 
-@media (prefers-reduced-motion: reduce) {
-    .hero-copy > *,
-    .hero-visual,
-    .hero-orb { animation: none !important; }
-    .hero-stage { transform: none !important; }
-}
-
 /* ---------- 18. RESPONSIVE ---------- */
 /* Bootstrap's 3rem gutter can poke past the container in the 992–1007px
    band, where the fixed container leaves less than half a gutter of slack. */
@@ -1896,17 +1889,18 @@ section.py-5 {
     .quote-card .card-media { margin: -28px -24px 16px; }
     .news-body { padding: 22px 22px 24px; }
     #topBtn { width: 46px; height: 46px; bottom: 18px; right: 18px; }
-}
 
-/* ---------- 19. REDUCED MOTION ---------- */
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    html:not(.force-motion) *,
-    html:not(.force-motion) *::before,
-    html:not(.force-motion) *::after {
-        animation-duration: .001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .001ms !important;
+    /* Keep the eyebrow line attached to its text when it wraps */
+    .hero-eyebrow {
+        display: block;
+        font-size: .72rem;
+        letter-spacing: .14em;
     }
-    html:not(.force-motion) .hero { background-attachment: scroll; }
+    .hero-eyebrow::before {
+        display: inline-block;
+        vertical-align: middle;
+        width: 26px;
+        margin-right: 10px;
+        margin-bottom: 2px;
+    }
 }
