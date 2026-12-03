@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>document.documentElement.classList.add('js');</script>
 
     <!-- Open Graph -->
     <meta property="og:title" content="PeoTech Initiative">
@@ -10,7 +11,7 @@
     <meta property="og:image" content="images/logo.png">
     <meta property="og:type" content="website">
 
-    <meta name="theme-color" content="#0F4C81">
+    <meta name="theme-color" content="#0B2545">
     <link rel="icon" href="images/favicon.png">
 
     <title>PeoTech Initiative | People's Empowerment and Social Inclusion Initiative</title>
@@ -18,13 +19,11 @@
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <!-- AOS CSS -->
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
@@ -33,12 +32,44 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- ================= ICON SPRITE ================= -->
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><circle cx="12" cy="12" r="1"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+        <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></symbol>
+        <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-6 5-10 16-10 0 7-4 17-9 17Z"/><path d="M4 21c2-7 7-11 13-13"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 4 5.7 4 9s-1.5 6.4-4 9c-2.5-2.6-4-5.7-4-9s1.5-6.4 4-9Z"/></symbol>
+        <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+        <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-1.5 4-1.5 4s2.5 0 4-1.5M9 15l-2-2c2.5-6 6.5-9.5 12-9.5 0 5.5-3.5 9.5-9.5 12Z"/><circle cx="15" cy="9" r="1.5"/></symbol>
+        <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20M9.5 9l-2 2 2 2M14.5 9l2 2-2 2"/></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></symbol>
+        <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></symbol>
+        <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="1.5"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+        <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5 9a1.8 1.8 0 0 0 1.6 2.7h10.8A1.8 1.8 0 0 0 19 17l-5-9V3M7.5 14h9"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3.5"/><path d="M5.5 21v-1.5a6.5 6.5 0 0 1 13 0V21"/></symbol>
+        <symbol id="i-venus" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.5"/><path d="M12 13.5V21M8.5 17.5h7"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></symbol>
+        <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 7l9 6 9-6"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-1.6a1.5 1.5 0 0 0-1.2-1.5l-2.6-.5a1.5 1.5 0 0 0-1.5.5l-1 1a14 14 0 0 1-5.6-5.6l1-1a1.5 1.5 0 0 0 .4-1.5l-.5-2.6A1.5 1.5 0 0 0 6.6 3Z"/></symbol>
+        <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 4h-2.5A3.5 3.5 0 0 0 8 7.5V20M6 12h7"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10v6M8 7v.01M12 16v-3.5a2 2 0 0 1 4 0V16"/></symbol>
+        <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M3 12c0-2.4.2-3.9.5-4.6.2-.5.6-.9 1.1-1C6 6 9 6 12 6s6 0 7.4.4c.5.1.9.5 1.1 1 .3.7.5 2.2.5 4.6s-.2 3.9-.5 4.6c-.2.5-.6.9-1.1 1C18 18 15 18 12 18s-6 0-7.4-.4c-.5-.1-.9-.5-1.1-1C3.2 15.9 3 14.4 3 12Z"/><path d="M10 9.5l4.5 2.5L10 14.5z"/></symbol>
+        <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor" stroke="none"/></symbol>
+    </svg>
+
     <!-- ================= NAVBAR ================= -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="#">
-                <img src="images/logo.png" height="55" class="me-2" alt="PeoTech Logo">
-                <span class="fw-bold">PeoTech Initiative</span>
+            <a class="navbar-brand" href="#home" aria-label="PeoTech Initiative home">
+                <img src="images/logo.png" height="52" alt="PeoTech Initiative logo">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -50,6 +81,7 @@
                     <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
                     <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-2"><a class="btn btn-brand" href="#contact">Get Involved</a></li>
                 </ul>
             </div>
         </div>
@@ -57,17 +89,40 @@
 
     <!-- ================= HERO ================= -->
     <section id="home" class="hero">
+        <div class="hero-bg" aria-hidden="true">
+            <div class="hero-slides" id="heroSlides">
+                <div class="hero-slide is-active"><img src="images/hero-slide-1.jpg" alt="" fetchpriority="high" decoding="async"></div>
+                <div class="hero-slide"><img src="images/hero-slide-2.jpg" alt="" decoding="async"></div>
+                <div class="hero-slide"><img src="images/hero-slide-3.jpg" alt="" decoding="async"></div>
+            </div>
+            <span class="hero-veil"></span>
+            <span class="hero-orb hero-orb-1"></span>
+            <span class="hero-orb hero-orb-2"></span>
+            <span class="hero-grid"></span>
+        </div>
         <div class="container">
-            <div class="row align-items-center min-vh-100">
-                <div class="col-lg-7">
-                    <h1 class="display-3 fw-bold">Empowering Communities Through Technology</h1>
-                    <h3 class="text-warning mb-4">PeoTech Initiative</h3>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 hero-copy">
+                    <span class="hero-eyebrow">Digital inclusion &middot; Community empowerment</span>
+                    <h1 class="display-3 fw-bold">Empowering communities through technology</h1>
+                    <p class="hero-sub">&hellip;Tech for us, by us.</p>
                     <p class="lead">
                         <strong>People's Empowerment and Social Inclusion Initiative</strong> is committed to transforming lives through digital innovation, capacity building, research, and inclusive community development.
                     </p>
-                    <div class="mt-4">
-                        <a href="#about" class="btn btn-warning btn-lg me-3">Learn More</a>
+                    <div class="hero-actions">
+                        <a href="#about" class="btn btn-warning btn-lg">Learn More</a>
                         <a href="#contact" class="btn btn-outline-light btn-lg">Get Involved</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-visual">
+                        <div class="hero-stage" id="heroStage">
+                            <span class="hero-aura" aria-hidden="true"></span>
+                            <figure class="hero-frame">
+                                <img src="images/hero-community.jpg" width="900" height="1035" alt="Three young Nigerian women learning together with laptops at a community tech session" fetchpriority="high" decoding="async">
+                                <figcaption class="hero-frame-tag"><span class="dot" aria-hidden="true"></span> Learning together in Lagos</figcaption>
+                            </figure>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -79,17 +134,25 @@
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6">
-                    <img src="images/about.jpg" alt="Participants attending a PeoTech digital literacy training" class="img-fluid rounded shadow">
+                    <div class="about-media" data-aos="fade-right">
+                        <div class="about-imgwrap">
+                            <img src="images/about-facilitator.jpg" width="1200" height="960" alt="A PeoTech facilitator helping a young woman with her laptop during an outdoor community session" loading="lazy" decoding="async">
+                        </div>
+                        <div class="about-badge">
+                            <strong>500<span>+</span></strong>
+                            <span>People trained<br>since 2022</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-lg-6">
                     <h2 class="section-title">Who We Are</h2>
                     <p>PeoTech Initiative (People's Empowerment and Social Inclusion Initiative) is a nonprofit organization dedicated to bridging the digital divide through technology, innovation, education, and social inclusion.</p>
                     <ul class="list-group list-group-flush mb-3">
-                        <li class="list-group-item">✔ Digital Literacy</li>
-                        <li class="list-group-item">✔ Community Innovation</li>
-                        <li class="list-group-item">✔ ICT Consultancy</li>
-                        <li class="list-group-item">✔ Youth Empowerment</li>
-                        <li class="list-group-item">✔ Women in Technology</li>
+                        <li class="list-group-item">Digital Literacy</li>
+                        <li class="list-group-item">Community Innovation</li>
+                        <li class="list-group-item">ICT Consultancy</li>
+                        <li class="list-group-item">Youth Empowerment</li>
+                        <li class="list-group-item">Women in Technology</li>
                     </ul>
                     <p>We strive to bridge the digital divide by promoting digital literacy, building innovative solutions and creating opportunities that improve lives.</p>
                 </div>
@@ -108,15 +171,21 @@
             </div>
             <div class="row g-4">
                 <div class="col-lg-6">
-                    <div class="info-card" data-aos="fade-up">
-                        <i class="fas fa-bullseye fa-3x mb-3 text-primary"></i>
+                    <div class="info-card has-image" data-aos="fade-up">
+                        <div class="card-media">
+                            <img src="images/community-09.jpg" width="900" height="600" alt="Community members learning together with laptops" loading="lazy" decoding="async">
+                        </div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>
                         <h3>Our Mission</h3>
                         <p>To empower individuals and communities through technology, innovation, digital inclusion, education, and sustainable development while creating equal opportunities for all.</p>
                     </div>
                 </div>
                 <div class="col-lg-6">
-                    <div class="info-card" data-aos="zoom-in">
-                        <i class="fas fa-eye fa-3x mb-3 text-success"></i>
+                    <div class="info-card has-image" data-aos="zoom-in">
+                        <div class="card-media">
+                            <img src="images/community-03.jpg" width="900" height="600" alt="Students raising their hands during a classroom session" loading="lazy" decoding="async">
+                        </div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>
                         <h3>Our Vision</h3>
                         <p>To become a leading organization that transforms lives through technology-driven solutions, innovation, and inclusive community development.</p>
                     </div>
@@ -134,43 +203,61 @@
             </div>
             <div class="row g-4">
                 <div class="col-md-4">
-                    <div class="value-card" data-aos="zoom-in">
-                        <i class="fas fa-lightbulb"></i>
+                    <div class="value-card has-image" data-aos="zoom-in">
+                        <div class="card-media">
+                            <img src="images/community-01.jpg" width="900" height="600" alt="Two young women practising code on laptops" loading="lazy" decoding="async">
+                        </div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-lightbulb"/></svg>
                         <h4>Innovation</h4>
                         <p>Developing creative technology solutions.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="value-card" data-aos="zoom-in" data-aos-delay="100">
-                        <i class="fas fa-users"></i>
+                    <div class="value-card has-image" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="card-media">
+                            <img src="images/community-04.jpg" width="900" height="600" alt="Three young women smiling together at a community event" loading="lazy" decoding="async">
+                        </div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>
                         <h4>Inclusion</h4>
                         <p>Leaving no one behind in the digital age.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="value-card" data-aos="zoom-in" data-aos-delay="200">
-                        <i class="fas fa-handshake"></i>
+                    <div class="value-card has-image" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="card-media">
+                            <img src="images/community-12.jpg" width="900" height="600" alt="Two girls reading together" loading="lazy" decoding="async">
+                        </div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-handshake"/></svg>
                         <h4>Integrity</h4>
                         <p>Building trust through transparency.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="value-card" data-aos="zoom-in" data-aos-delay="300">
-                        <i class="fas fa-leaf"></i>
+                    <div class="value-card has-image" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="card-media">
+                            <img src="images/community-11.jpg" width="900" height="600" alt="Children gathered in a school yard" loading="lazy" decoding="async">
+                        </div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>
                         <h4>Sustainability</h4>
                         <p>Creating lasting impact.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="value-card" data-aos="zoom-in" data-aos-delay="400">
-                        <i class="fas fa-globe-africa"></i>
+                    <div class="value-card has-image" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="card-media">
+                            <img src="images/community-09.jpg" width="900" height="600" alt="Community members learning together with laptops" loading="lazy" decoding="async">
+                        </div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
                         <h4>Community</h4>
                         <p>Empowering people together.</p>
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="value-card" data-aos="zoom-in" data-aos-delay="500">
-                        <i class="fas fa-rocket"></i>
+                    <div class="value-card has-image" data-aos="zoom-in" data-aos-delay="500">
+                        <div class="card-media">
+                            <img src="images/community-07.jpg" width="900" height="600" alt="A young woman working on a laptop" loading="lazy" decoding="async">
+                        </div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg>
                         <h4>Excellence</h4>
                         <p>Pursuing quality in every initiative.</p>
                     </div>
@@ -188,43 +275,61 @@
             </div>
             <div class="row g-4">
                 <div class="col-lg-4">
-                    <div class="program-card" data-aos="fade-up">
-                        <i class="fas fa-laptop-code"></i>
+                    <div class="program-card has-image" data-aos="fade-up">
+                        <div class="card-media">
+                            <img src="images/program-facilitator.jpg" width="1200" height="750" alt="A PeoTech facilitator guiding a participant through a digital skills exercise on a laptop" loading="lazy" decoding="async">
+                        </div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg>
                         <h4>Digital Skills Training</h4>
                         <p>Providing practical ICT and digital literacy training.</p>
                     </div>
                 </div>
                 <div class="col-lg-4">
-                    <div class="program-card" data-aos="fade-up" data-aos-delay="100">
-                        <i class="fas fa-code"></i>
+                    <div class="program-card has-image" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card-media">
+                            <img src="images/community-10.jpg" width="900" height="600" alt="A woman writing code on a laptop" loading="lazy" decoding="async">
+                        </div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
                         <h4>Software Development</h4>
                         <p>Building digital solutions that address community needs.</p>
                     </div>
                 </div>
                 <div class="col-lg-4">
-                    <div class="program-card" data-aos="fade-up" data-aos-delay="200">
-                        <i class="fas fa-school"></i>
+                    <div class="program-card has-image" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card-media">
+                            <img src="images/community-02.jpg" width="900" height="600" alt="A teacher supporting children in class" loading="lazy" decoding="async">
+                        </div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-school"/></svg>
                         <h4>Community Outreach</h4>
                         <p>Supporting schools and underserved communities.</p>
                     </div>
                 </div>
                 <div class="col-lg-4">
-                    <div class="program-card" data-aos="fade-up" data-aos-delay="300">
-                        <i class="fas fa-network-wired"></i>
+                    <div class="program-card has-image" data-aos="fade-up" data-aos-delay="300">
+                        <div class="card-media">
+                            <img src="images/community-08.jpg" width="900" height="600" alt="A woman working on a laptop outdoors" loading="lazy" decoding="async">
+                        </div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-network"/></svg>
                         <h4>ICT Consultancy</h4>
                         <p>Offering technology consulting services to organizations.</p>
                     </div>
                 </div>
                 <div class="col-lg-4">
-                    <div class="program-card" data-aos="fade-up" data-aos-delay="400">
-                        <i class="fas fa-flask"></i>
-                        <h4>Research & Innovation</h4>
+                    <div class="program-card has-image" data-aos="fade-up" data-aos-delay="400">
+                        <div class="card-media">
+                            <img src="images/community-03.jpg" width="900" height="600" alt="Students raising hands in a classroom" loading="lazy" decoding="async">
+                        </div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg>
+                        <h4>Research &amp; Innovation</h4>
                         <p>Exploring innovative solutions for social development.</p>
                     </div>
                 </div>
                 <div class="col-lg-4">
-                    <div class="program-card" data-aos="fade-up" data-aos-delay="500">
-                        <i class="fas fa-female"></i>
+                    <div class="program-card has-image" data-aos="fade-up" data-aos-delay="500">
+                        <div class="card-media">
+                            <img src="images/community-04.jpg" width="900" height="600" alt="Three young women collaborating" loading="lazy" decoding="async">
+                        </div>
+                        <svg class="icon" aria-hidden="true"><use href="#i-venus"/></svg>
                         <h4>Women in Technology</h4>
                         <p>Promoting equal opportunities in STEM and ICT.</p>
                     </div>
@@ -276,59 +381,48 @@
                 <h2 class="section-title">Featured Projects</h2>
                 <p class="section-subtitle">Some of our ongoing and completed initiatives.</p>
             </div>
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-4">
-                    <div class="project-card" tabindex="0" data-aos="zoom-in" data-title="Digital Literacy Program" data-short="Practical ICT skills for youth and adults that builds confidence and employment readiness." data-image="images/project1.jpg" data-details="A practical digital literacy program offering courses, mentoring, and community support for youth and adults to improve ICT skills and workplace readiness.">
-                        <div class="project-image">
-                            <img src="images/project1.jpg" loading="lazy" alt="Participants in a digital literacy workshop" class="img-fluid">
-                            <div class="overlay">
-                                <div class="overlay-inner">
-                                    <h5>Digital Literacy Program</h5>
-                                    <a href="#" class="btn btn-sm btn-warning project-open" role="button" aria-label="Open Digital Literacy Program details">View Project</a>
-                                </div>
-                            </div>
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-7">
+                    <article class="project-card feature-card" tabindex="0" data-aos="fade-up" data-icon="i-code" data-tone="media-navy" data-tag="Training &middot; 2024" data-title="Digital Literacy Program" data-short="Practical ICT skills for youth and adults that builds confidence and employment readiness." data-details="A practical digital literacy program offering courses, mentoring, and community support for youth and adults to improve ICT skills and workplace readiness.">
+                        <div class="feature-media media-navy has-photo">
+                            <img class="media-photo" src="images/project-literacy.jpg" width="1200" height="560" alt="Learners at computers during a PeoTech digital literacy training session" loading="lazy" decoding="async">
+                            <span class="project-chip">Training &middot; 2024</span>
+                            <a href="#" class="arrow-btn project-open" role="button" aria-label="Open Digital Literacy Program details"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
                         </div>
-                        <div class="project-body p-4">
-                            <div class="project-meta"><span class="project-tag">Training</span><span class="project-date">2024</span></div>
-                            <h4>Digital Literacy Program</h4>
-                            <p class="mb-0">Practical ICT skills for youth and adults that build confidence and employment readiness.</p>
+                        <div class="feature-body">
+                            <span class="project-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Featured project</span>
+                            <h3>Digital Literacy Program</h3>
+                            <p>Practical ICT skills for youth and adults that build confidence and employment readiness.</p>
+                            <a href="#" class="project-link project-open">View project <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
                         </div>
-                    </div>
+                    </article>
                 </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="project-card" tabindex="0" data-aos="zoom-in" data-aos-delay="100" data-title="Community Innovation Hub" data-short="Mentorship, space and technology support for innovators growing new solutions." data-image="images/project2.jpg" data-details="A collaborative innovation hub providing mentorship, prototyping resources, and partnership opportunities for community-driven tech solutions.">
-                        <div class="project-image">
-                            <img src="images/project2.jpg" loading="lazy" alt="Community innovators at a hub" class="img-fluid">
-                            <div class="overlay">
-                                <div class="overlay-inner">
-                                    <h5>Community Innovation Hub</h5>
-                                    <a href="#" class="btn btn-sm btn-warning project-open" role="button" aria-label="Open Community Innovation Hub details">View Project</a>
-                                </div>
+                <div class="col-lg-5">
+                    <div class="project-stack">
+                        <article class="project-card mini-card" tabindex="0" data-aos="fade-up" data-aos-delay="100" data-icon="i-bolt" data-tone="media-green" data-tag="Innovation &middot; 2023" data-title="Community Innovation Hub" data-short="Mentorship, space and technology support for innovators growing new solutions." data-details="A collaborative innovation hub providing mentorship, prototyping resources, and partnership opportunities for community-driven tech solutions.">
+                            <div class="mini-media media-green has-photo">
+                                <img class="mini-photo" src="images/community-07.jpg" width="900" height="600" alt="A young innovator working on a laptop" loading="lazy" decoding="async">
+                                <span class="mini-icon"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
                             </div>
-                        </div>
-                        <div class="project-body p-4">
-                            <div class="project-meta"><span class="project-tag">Innovation</span><span class="project-date">2023</span></div>
-                            <h4>Community Innovation Hub</h4>
-                            <p class="mb-0">Mentorship, workspace, and tech support for innovators building future-ready solutions.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="project-card" tabindex="0" data-aos="zoom-in" data-aos-delay="200" data-title="Women in Technology" data-short="Scholarships and bootcamps for women and girls pursuing ICT careers." data-image="images/project3.jpg" data-details="A women-led ICT initiative offering scholarships, bootcamps, and career support to help more women succeed in technology fields.">
-                        <div class="project-image">
-                            <img src="images/project3.jpg" loading="lazy" alt="Women in a tech workshop" class="img-fluid">
-                            <div class="overlay">
-                                <div class="overlay-inner">
-                                    <h5>Women in Technology</h5>
-                                    <a href="#" class="btn btn-sm btn-warning project-open" role="button" aria-label="Open Women in Technology details">View Project</a>
-                                </div>
+                            <div class="mini-body">
+                                <span class="project-tag">Innovation &middot; 2023</span>
+                                <h4>Community Innovation Hub</h4>
+                                <p>Mentorship, workspace, and tech support for innovators building future-ready solutions.</p>
+                                <a href="#" class="project-link project-open">View project <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
                             </div>
-                        </div>
-                        <div class="project-body p-4">
-                            <div class="project-meta"><span class="project-tag">Inclusion</span><span class="project-date">2022</span></div>
-                            <h4>Women in Technology</h4>
-                            <p class="mb-0">Scholarships and bootcamps for women and girls pursuing ICT careers.</p>
-                        </div>
+                        </article>
+                        <article class="project-card mini-card" tabindex="0" data-aos="fade-up" data-aos-delay="200" data-icon="i-venus" data-tone="media-purple" data-tag="Inclusion &middot; 2022" data-title="Women in Technology" data-short="Scholarships and bootcamps for women and girls pursuing ICT careers." data-details="A women-led ICT initiative offering scholarships, bootcamps, and career support to help more women succeed in technology fields.">
+                            <div class="mini-media media-purple has-photo">
+                                <img class="mini-photo" src="images/community-04.jpg" width="900" height="600" alt="Three young women collaborating at a tech event" loading="lazy" decoding="async">
+                                <span class="mini-icon"><svg class="icon" aria-hidden="true"><use href="#i-venus"/></svg></span>
+                            </div>
+                            <div class="mini-body">
+                                <span class="project-tag">Inclusion &middot; 2022</span>
+                                <h4>Women in Technology</h4>
+                                <p>Scholarships and bootcamps for women and girls pursuing ICT careers.</p>
+                                <a href="#" class="project-link project-open">View project <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </div>
@@ -342,25 +436,37 @@
                 <h2 class="section-title">Our Partners</h2>
                 <p class="section-subtitle">Working together to create sustainable impact.</p>
             </div>
-            <div class="row text-center align-items-center g-4">
+            <div class="row align-items-center g-4">
                 <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="partner-block partner-1 d-flex align-items-center justify-content-center p-3">
-                        <img src="images/partner1.png" alt="Partner 1" class="partner-logo">
+                    <div class="partner-block">
+                        <div class="partner-mark" aria-label="TechAid">
+                            <span class="pm-badge" aria-hidden="true">T</span>
+                            <span class="pm-name">TechAid</span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="partner-block partner-2 d-flex align-items-center justify-content-center p-3">
-                        <img src="images/partner2.png" alt="Partner 2" class="partner-logo">
+                    <div class="partner-block">
+                        <div class="partner-mark" aria-label="Green Future">
+                            <span class="pm-badge" aria-hidden="true">G</span>
+                            <span class="pm-name">Green&nbsp;Future</span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="partner-block partner-3 d-flex align-items-center justify-content-center p-3">
-                        <img src="images/partner3.png" alt="Partner 3" class="partner-logo">
+                    <div class="partner-block">
+                        <div class="partner-mark" aria-label="EduFirst">
+                            <span class="pm-badge" aria-hidden="true">E</span>
+                            <span class="pm-name">EduFirst</span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="partner-block partner-4 d-flex align-items-center justify-content-center p-3">
-                        <img src="images/partner4.png" alt="Partner 4" class="partner-logo">
+                    <div class="partner-block">
+                        <div class="partner-mark" aria-label="Code Nigeria">
+                            <span class="pm-badge" aria-hidden="true">C</span>
+                            <span class="pm-name">Code&nbsp;Nigeria</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -376,34 +482,46 @@
             </div>
             <div class="row g-4">
                 <div class="col-lg-4">
-                    <div class="project-card" data-aos="fade-up">
-                        <img src="images/news1.jpg" alt="Digital Literacy Workshop" class="img-fluid">
-                        <div class="p-4">
-                            <h4>Digital Literacy Workshop</h4>
+                    <article class="news-card" data-aos="fade-up">
+                        <a href="#" class="news-media" aria-label="Read Digital Literacy Workshop">
+                            <img src="images/news-workshop.jpg" width="800" height="500" alt="Two participants learning together on a laptop during a digital literacy workshop" loading="lazy" decoding="async">
+                            <span class="news-date"><strong>15</strong><span>JUL</span></span>
+                        </a>
+                        <div class="news-body">
+                            <span class="news-cat">Digital literacy</span>
+                            <h4><a href="#">Digital Literacy Workshop</a></h4>
                             <p>Training youth on digital skills and internet safety.</p>
-                            <a href="#" class="btn btn-outline-primary">Read More</a>
+                            <a href="#" class="news-link">Read story <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
                         </div>
-                    </div>
+                    </article>
                 </div>
                 <div class="col-lg-4">
-                    <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-                        <img src="images/news2.jpg" alt="Community ICT Outreach" class="img-fluid">
-                        <div class="p-4">
-                            <h4>Community ICT Outreach</h4>
+                    <article class="news-card" data-aos="fade-up" data-aos-delay="100">
+                        <a href="#" class="news-media" aria-label="Read Community ICT Outreach">
+                            <img src="images/news-outreach.jpg" width="800" height="500" alt="Children raising their hands during a school ICT outreach session" loading="lazy" decoding="async">
+                            <span class="news-date"><strong>22</strong><span>JUL</span></span>
+                        </a>
+                        <div class="news-body">
+                            <span class="news-cat">Community outreach</span>
+                            <h4><a href="#">Community ICT Outreach</a></h4>
                             <p>Supporting schools with technology awareness programs.</p>
-                            <a href="#" class="btn btn-outline-primary">Read More</a>
+                            <a href="#" class="news-link">Read story <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
                         </div>
-                    </div>
+                    </article>
                 </div>
                 <div class="col-lg-4">
-                    <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-                        <img src="images/news3.jpg" alt="Innovation Bootcamp" class="img-fluid">
-                        <div class="p-4">
-                            <h4>Innovation Bootcamp</h4>
+                    <article class="news-card" data-aos="fade-up" data-aos-delay="200">
+                        <a href="#" class="news-media" aria-label="Read Innovation Bootcamp">
+                            <img src="images/news-bootcamp.jpg" width="800" height="500" alt="A young woman building her project on a laptop during a hackathon bootcamp" loading="lazy" decoding="async">
+                            <span class="news-date"><strong>28</strong><span>JUL</span></span>
+                        </a>
+                        <div class="news-body">
+                            <span class="news-cat">Innovation</span>
+                            <h4><a href="#">Innovation Bootcamp</a></h4>
                             <p>Empowering young innovators through practical training.</p>
-                            <a href="#" class="btn btn-outline-primary">Read More</a>
+                            <a href="#" class="news-link">Read story <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </div>
@@ -417,21 +535,42 @@
             </div>
             <div class="row g-4">
                 <div class="col-lg-4">
-                    <div class="info-card" data-aos="fade-up">
-                        <p class="fst-italic">"PeoTech Initiative transformed our community through digital literacy."</p>
-                        <h5 class="mt-3 text-primary">— Community Leader</h5>
+                    <div class="info-card quote-card has-image" data-aos="fade-up">
+                        <div class="card-media">
+                            <img src="images/community-03.jpg" width="900" height="600" alt="Students participating in a community learning session" loading="lazy" decoding="async">
+                        </div>
+                        <span class="quote-glyph" aria-hidden="true">&ldquo;</span>
+                        <p class="quote-text">PeoTech Initiative transformed our community through digital literacy.</p>
+                        <div class="quote-author">
+                            <span class="quote-avatar" aria-hidden="true">CL</span>
+                            <span class="quote-role">Community Leader</span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-lg-4">
-                    <div class="info-card" data-aos="fade-up" data-aos-delay="100">
-                        <p class="fst-italic">"The ICT training gave me skills that helped me find employment."</p>
-                        <h5 class="mt-3 text-primary">— Youth Participant</h5>
+                    <div class="info-card quote-card has-image" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card-media">
+                            <img src="images/community-05.jpg" width="900" height="600" alt="Students working at computers in a training lab" loading="lazy" decoding="async">
+                        </div>
+                        <span class="quote-glyph" aria-hidden="true">&ldquo;</span>
+                        <p class="quote-text">The ICT training gave me skills that helped me find employment.</p>
+                        <div class="quote-author">
+                            <span class="quote-avatar" aria-hidden="true">YP</span>
+                            <span class="quote-role">Youth Participant</span>
+                        </div>
                     </div>
                 </div>
                 <div class="col-lg-4">
-                    <div class="info-card" data-aos="fade-up" data-aos-delay="200">
-                        <p class="fst-italic">"An outstanding organization committed to social inclusion."</p>
-                        <h5 class="mt-3 text-primary">— Partner Organization</h5>
+                    <div class="info-card quote-card has-image" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card-media">
+                            <img src="images/community-02.jpg" width="900" height="600" alt="A teacher and children in a classroom" loading="lazy" decoding="async">
+                        </div>
+                        <span class="quote-glyph" aria-hidden="true">&ldquo;</span>
+                        <p class="quote-text">An outstanding organization committed to social inclusion.</p>
+                        <div class="quote-author">
+                            <span class="quote-avatar" aria-hidden="true">PO</span>
+                            <span class="quote-role">Partner Organization</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -444,34 +583,48 @@
             <div class="row g-5">
                 <div class="col-lg-6">
                     <h2 class="section-title mb-4">Contact Us</h2>
-                    <form action="#" method="POST">
-                        <input type="text" class="form-control mb-3" placeholder="Full Name" required>
-                        <input type="email" class="form-control mb-3" placeholder="Email" required>
-                        <input type="text" class="form-control mb-3" placeholder="Subject" required>
-                        <textarea class="form-control mb-3" rows="6" placeholder="Your Message" required></textarea>
+                    <form action="#" method="POST" class="contact-form">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="name" id="contactName" class="form-control" placeholder=" " autocomplete="name" required>
+                            <label for="contactName">Full name</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="email" name="email" id="contactEmail" class="form-control" placeholder=" " autocomplete="email" required>
+                            <label for="contactEmail">Email address</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="text" name="subject" id="contactSubject" class="form-control" placeholder=" " required>
+                            <label for="contactSubject">Subject</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <textarea name="message" id="contactMessage" class="form-control" placeholder=" " style="height: 150px" required></textarea>
+                            <label for="contactMessage">Your message</label>
+                        </div>
                         <button type="submit" class="btn btn-primary">Send Message</button>
                     </form>
                 </div>
                 <div class="col-lg-6">
                     <h2 class="section-title mb-4">Contact Information</h2>
-                    <p>
-                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
-                        <strong>Address:</strong> Lagos, Nigeria
-                    </p>
-                    <p>
-                        <i class="fas fa-envelope text-primary me-2"></i>
-                        <strong>Email:</strong> info@peotechinitiative.org
-                    </p>
-                    <p>
-                        <i class="fas fa-phone text-primary me-2"></i>
-                        <strong>Phone:</strong> +234 81 3838 7120
-                    </p>
-                    <p>
-                        <i class="fas fa-globe text-primary me-2"></i>
-                        <strong>Website:</strong> www.peotechinitiative.org
-                    </p>
+                    <ul class="contact-list">
+                        <li>
+                            <span class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg></span>
+                            <span class="contact-text"><strong>Address</strong>Lagos, Nigeria</span>
+                        </li>
+                        <li>
+                            <span class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                            <span class="contact-text"><strong>Email</strong><a href="mailto:info@peotechinitiative.org">info@peotechinitiative.org</a></span>
+                        </li>
+                        <li>
+                            <span class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+                            <span class="contact-text"><strong>Phone</strong><a href="tel:+2348138387120">+234 81 3838 7120</a></span>
+                        </li>
+                        <li>
+                            <span class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+                            <span class="contact-text"><strong>Website</strong><a href="https://www.peotechinitiative.org">www.peotechinitiative.org</a></span>
+                        </li>
+                    </ul>
                     <div class="ratio ratio-16x9 mt-4 rounded overflow-hidden shadow">
-                        <iframe src="https://www.google.com/maps?q=Lagos,Nigeria&output=embed" allowfullscreen loading="lazy" title="PeoTech Location"></iframe>
+                        <iframe src="https://www.google.com/maps?q=Lagos,Nigeria&output=embed" allowfullscreen loading="lazy" title="Map showing PeoTech Initiative in Lagos, Nigeria" referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                 </div>
             </div>
@@ -486,7 +639,7 @@
             <div class="row justify-content-center">
                 <div class="col-lg-6">
                     <form class="input-group" action="#" method="POST">
-                        <input type="email" class="form-control" placeholder="Email Address" required>
+                        <input type="email" name="newsletter-email" class="form-control" placeholder="Email Address" required>
                         <button type="submit" class="btn btn-warning">Subscribe</button>
                     </form>
                 </div>
@@ -515,10 +668,13 @@
                 </div>
                 <div class="col-md-4">
                     <h4>Follow Us</h4>
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook fa-2x me-3"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin fa-2x me-3"></i></a>
-                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube fa-2x me-3"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram fa-2x"></i></a>
+                    <p class="footer-note">Stay connected with our community and see the impact of your support.</p>
+                    <div class="social">
+                        <a href="#" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+                        <a href="#" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+                        <a href="#" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg></a>
+                        <a href="#" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+                    </div>
                 </div>
             </div>
             <hr class="my-4">
@@ -528,27 +684,29 @@
 
     <!-- Back to Top Button -->
     <button id="topBtn" class="btn btn-warning" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
     </button>
 
         <!-- Project Detail Modal -->
-        <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+        <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="projectModalLabel">Project</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
+                    <button type="button" class="btn-close modal-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <div class="modal-body p-0">
                         <div class="row g-0">
-                            <div class="col-md-6">
-                                <img id="projectModalImage" src="" alt="" class="img-fluid rounded-start">
+                            <div class="col-md-5">
+                                <div class="modal-media media-navy" id="projectModalMedia">
+                                    <span class="modal-tag" id="projectModalTag">Project</span>
+                                    <span class="modal-icon"><svg class="icon" aria-hidden="true"><use id="projectModalIcon" href="#i-code"/></svg></span>
+                                </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="p-3">
+                            <div class="col-md-7">
+                                <div class="modal-copy">
+                                    <span class="project-eyebrow">Project details</span>
                                     <h4 id="projectModalTitle"></h4>
-                                    <p id="projectModalShort" class="text-muted"></p>
-                                    <div id="projectModalDetails"></div>
+                                    <p id="projectModalShort" class="modal-lead"></p>
+                                    <div id="projectModalDetails" class="modal-text"></div>
+                                    <a href="#contact" class="btn btn-brand" data-bs-dismiss="modal">Get involved</a>
                                 </div>
                             </div>
                         </div>

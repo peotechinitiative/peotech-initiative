@@ -4,6 +4,13 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    /* Preview escape hatch: add ?motion to a URL to force motion on
+       even when the OS asks for reduced motion. Default stays accessible. */
+    const forceMotion = new URLSearchParams(window.location.search).has("motion");
+    if (forceMotion) {
+        document.documentElement.classList.add("force-motion");
+    }
+
     /* ============================
        AOS INITIALIZATION
     ============================ */
@@ -142,6 +149,98 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* ============================
+       SCROLL PROGRESS + SECTION REVEALS
+    ============================ */
+    const progressBar = document.getElementById("scrollProgress");
+
+    const updateScrollProgress = () => {
+        if (!progressBar) return;
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const value = max > 0 ? Math.min(doc.scrollTop / max, 1) : 0;
+        progressBar.style.transform = `scaleX(${value})`;
+    };
+
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress);
+    updateScrollProgress();
+
+    const sectionTitles = document.querySelectorAll(".section-title");
+    if (sectionTitles.length) {
+        if ("IntersectionObserver" in window) {
+            const titleObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-inview");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.6 });
+            sectionTitles.forEach(title => titleObserver.observe(title));
+        } else {
+            sectionTitles.forEach(title => title.classList.add("is-inview"));
+        }
+    }
+
+    /* ============================
+       HERO BACKGROUND SLIDESHOW
+    ============================ */
+    const heroSlides = document.getElementById("heroSlides");
+    if (heroSlides) {
+        const slides = heroSlides.querySelectorAll(".hero-slide");
+        if (slides.length > 1 && (forceMotion || !window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+            let current = 0;
+            window.setInterval(() => {
+                if (document.hidden) return;
+                const next = (current + 1) % slides.length;
+                // Flip the travel direction on every swap for a left/right hand-off
+                heroSlides.style.setProperty("--slide-x", current % 2 === 0 ? "-9%" : "9%");
+                slides[current].classList.remove("is-active");
+                slides[next].classList.add("is-active");
+                current = next;
+            }, 6000);
+        }
+    }
+
+    /* ============================
+       CARD SPOTLIGHT + HERO PARALLAX
+    ============================ */
+    const prefersReducedMotion = !forceMotion && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!prefersReducedMotion) {
+        document.querySelectorAll(".project-card, .news-card").forEach(card => {
+            card.classList.add("spotlight");
+            card.addEventListener("pointermove", event => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+                card.style.setProperty("--my", `${event.clientY - rect.top}px`);
+            });
+        });
+
+        const heroStage = document.getElementById("heroStage");
+        if (heroStage) {
+            let heroTick = false;
+            const updateHeroParallax = () => {
+                if (window.innerWidth >= 992) {
+                    const offset = Math.min(window.scrollY, window.innerHeight) * 0.06;
+                    heroStage.style.transform = `translate3d(0, ${offset}px, 0)`;
+                } else {
+                    heroStage.style.transform = "";
+                }
+                heroTick = false;
+            };
+            window.addEventListener("scroll", () => {
+                if (!heroTick) {
+                    window.requestAnimationFrame(updateHeroParallax);
+                    heroTick = true;
+                }
+            }, { passive: true });
+            window.addEventListener("resize", updateHeroParallax);
+            updateHeroParallax();
+        }
+    }
+
+    /* ============================
        PROJECT DETAIL MODAL
     ============================ */
     const projectOpens = document.querySelectorAll('.project-open');
@@ -155,15 +254,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (!card) return;
                 const title = card.getAttribute('data-title') || '';
                 const short = card.getAttribute('data-short') || '';
-                const img = card.getAttribute('data-image') || '';
                 const details = card.getAttribute('data-details') || '';
+                const icon = card.getAttribute('data-icon') || 'i-code';
+                const tone = card.getAttribute('data-tone') || 'media-navy';
+                const tag = card.getAttribute('data-tag') || 'Project';
 
                 document.getElementById('projectModalTitle').innerText = title;
-                const imgEl = document.getElementById('projectModalImage');
-                imgEl.src = img;
-                imgEl.alt = title;
                 document.getElementById('projectModalShort').innerText = short;
                 document.getElementById('projectModalDetails').innerHTML = details;
+                document.getElementById('projectModalTag').innerHTML = tag;
+                document.getElementById('projectModalMedia').className = 'modal-media ' + tone;
+                document.getElementById('projectModalIcon').setAttribute('href', '#' + icon);
 
                 projectModal.show();
             });
@@ -192,7 +293,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 const target = document.querySelector(href);
                 if (target) {
                     e.preventDefault();
-                    const offsetTop = target.offsetTop - 70;
+                    const offsetTop = target.offsetTop - 84;
                     window.scrollTo({
                         top: offsetTop,
                         behavior: "smooth"
