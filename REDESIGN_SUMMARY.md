@@ -1,7 +1,13 @@
 # PeoTech Initiative — Premium Redesign Complete
 
+## Latest upgrade: morphing nav + layered drawer
+- **Morphing navigation**: the full-width bar dissolves into a floating glass pill as you scroll, the logo compresses, and a single gold underline slides between the active/hovered links.
+- **Layered drawer** (mobile/tablet): a slide-out navy panel with a root menu and a stacked **Programs** sub-panel. Includes scroll lock, scrim + Escape to close, focus trap/restore, `inert`/ARIA state, and staggered link reveals.
+- **Motion is always on** for every visitor; the user explicitly asked to remove the OS reduced-motion gating (accessibility trade-off accepted).
+- Founder appears as a facilitator in the About scene and the Digital Skills program card. Founded **2022**.
+
 ## Summary
-The PeoTech Initiative website has been redesigned from a static Bootstrap 5 site into a premium, professional "multi-billion-website" look with full motion/VFX, photography, and responsiveness preserved. All changes are local/uncommitted/unpushed.
+The PeoTech Initiative website has been redesigned from a static Bootstrap 5 site into a premium, professional "multi-billion-website" look with full motion/VFX, photography, and responsiveness. It is live at https://peotechinitiative.github.io/peotech-initiative/ (project subpath).
 
 ## What Was Accomplished
 

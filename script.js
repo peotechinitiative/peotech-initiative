@@ -39,21 +39,36 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* ============================
-       CLOSE MOBILE MENU ON LINK CLICK
+       MORPHING NAV INDICATOR
     ============================ */
-    const navLinks = document.querySelectorAll(".nav-link");
-    const navbarCollapse = document.querySelector(".navbar-collapse");
+    const navLinks = document.querySelectorAll(".nav-links .nav-link");
+    const navList = document.getElementById("navList");
+    const navUnderline = document.getElementById("navUnderline");
+
+    function moveNavUnderline(target) {
+        if (!navUnderline) return;
+        if (!target || window.innerWidth < 992) {
+            navUnderline.classList.remove("is-visible");
+            return;
+        }
+        const left = target.offsetLeft + 14;
+        const width = Math.max(0, target.offsetWidth - 28);
+        navUnderline.style.width = width + "px";
+        navUnderline.style.transform = "translateX(" + left + "px)";
+        navUnderline.style.top = (target.offsetTop + target.offsetHeight - 13) + "px";
+        navUnderline.classList.add("is-visible");
+    }
 
     navLinks.forEach(link => {
-        link.addEventListener("click", function () {
-            if (navbarCollapse && navbarCollapse.classList.contains("show")) {
-                const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
-                if (bsCollapse) {
-                    bsCollapse.hide();
-                }
-            }
-        });
+        link.addEventListener("mouseenter", () => moveNavUnderline(link));
+        link.addEventListener("focus", () => moveNavUnderline(link));
     });
+
+    if (navList) {
+        navList.addEventListener("mouseleave", () => {
+            moveNavUnderline(document.querySelector(".nav-links .nav-link.active"));
+        });
+    }
 
     /* ============================
        ACTIVE NAV LINK HIGHLIGHTING
@@ -69,12 +84,148 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
+        let activeLink = null;
         navLinks.forEach(link => {
             link.classList.remove("active");
             if (link.getAttribute("href") === "#" + current) {
                 link.classList.add("active");
+                activeLink = link;
             }
         });
+
+        if (!document.querySelector(".nav-links .nav-link:hover")) {
+            moveNavUnderline(activeLink);
+        }
+    });
+
+    window.addEventListener("load", () => {
+        moveNavUnderline(document.querySelector(".nav-links .nav-link.active"));
+    });
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+            moveNavUnderline(document.querySelector(".nav-links .nav-link.active"));
+        });
+    }
+    window.addEventListener("resize", () => {
+        moveNavUnderline(document.querySelector(".nav-links .nav-link.active"));
+    });
+
+    /* ============================
+       LAYERED DRAWER
+    ============================ */
+    const drawer = document.getElementById("siteDrawer");
+    const menuToggle = document.getElementById("menuToggle");
+    const drawerPanel = drawer ? drawer.querySelector(".drawer-panel") : null;
+    const drawerViews = drawer ? Array.from(drawer.querySelectorAll("[data-drawer-view]")) : [];
+    const rootView = drawer ? drawer.querySelector('[data-drawer-view="root"]') : null;
+    let drawerReturnFocus = null;
+
+    function setDrawerView(name) {
+        if (!drawer) return;
+        drawerViews.forEach(view => {
+            const isRoot = view === rootView;
+            const active = view.getAttribute("data-drawer-view") === name;
+            view.classList.toggle("is-active", active);
+            if (isRoot) view.classList.toggle("is-behind", name !== "root");
+            view.setAttribute("aria-hidden", active ? "false" : "true");
+            if (active) {
+                view.removeAttribute("inert");
+            } else {
+                view.setAttribute("inert", "");
+            }
+        });
+    }
+
+    function openDrawer() {
+        if (!drawer) return;
+        drawerReturnFocus = menuToggle || document.activeElement;
+        setDrawerView("root");
+        drawer.removeAttribute("inert");
+        drawer.classList.add("is-open");
+        drawer.setAttribute("aria-hidden", "false");
+        document.body.classList.add("drawer-open");
+        if (menuToggle) {
+            menuToggle.setAttribute("aria-expanded", "true");
+            menuToggle.setAttribute("aria-label", "Close menu");
+        }
+        window.setTimeout(() => {
+            if (drawerPanel) drawerPanel.focus();
+        }, 80);
+    }
+
+    function closeDrawer(restoreFocus = true) {
+        if (!drawer || !drawer.classList.contains("is-open")) return;
+        drawer.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("drawer-open");
+        if (menuToggle) {
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open menu");
+        }
+        // Restore focus before the drawer becomes inert, so keyboard users
+        // are never left focused inside a hidden subtree.
+        if (restoreFocus && drawerReturnFocus && typeof drawerReturnFocus.focus === "function") {
+            drawerReturnFocus.focus();
+        }
+        // Deferred so the click default (e.g. an in-drawer #anchor) still runs.
+        window.setTimeout(() => drawer.setAttribute("inert", ""), 0);
+        window.setTimeout(() => setDrawerView("root"), 380);
+    }
+
+    if (drawer) {
+        // Starts inert so its links can't be tabbed while the drawer is closed.
+        drawer.setAttribute("inert", "");
+        setDrawerView("root");
+
+        drawer.querySelectorAll("[data-drawer-close]").forEach(el => {
+            el.addEventListener("click", () => closeDrawer());
+        });
+        drawer.querySelectorAll("[data-drawer-go]").forEach(btn => {
+            btn.addEventListener("click", () => setDrawerView(btn.getAttribute("data-drawer-go")));
+        });
+        drawer.querySelectorAll("[data-drawer-back]").forEach(btn => {
+            btn.addEventListener("click", () => setDrawerView("root"));
+        });
+        drawer.querySelectorAll(".drawer-view a[href^='#']").forEach(link => {
+            link.addEventListener("click", () => closeDrawer());
+        });
+
+        drawer.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeDrawer();
+                return;
+            }
+            if (event.key !== "Tab") return;
+            const focusable = Array.from(drawer.querySelectorAll("a[href], button:not([disabled])"))
+                .filter(el => el.closest("[inert]") === null && el.getClientRects().length);
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
+    }
+
+    if (menuToggle) {
+        menuToggle.addEventListener("click", () => {
+            if (drawer && drawer.classList.contains("is-open")) {
+                closeDrawer();
+            } else {
+                openDrawer();
+            }
+        });
+    }
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth >= 992 && drawer && drawer.classList.contains("is-open")) {
+            closeDrawer(false);
+        }
     });
 
     /* ============================
