@@ -39,11 +39,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* ============================
-       MORPHING NAV INDICATOR
+       MORPHING NAV + SHARED ACTIVE STATE
     ============================ */
     const navLinks = document.querySelectorAll(".nav-links .nav-link");
     const navList = document.getElementById("navList");
     const navUnderline = document.getElementById("navUnderline");
+    const sections = document.querySelectorAll("section[id]");
+    const navTargets = document.querySelectorAll("[data-nav-section]");
+    const programCards = document.querySelectorAll(".program-card[id]");
+    const programLinks = document.querySelectorAll("[data-program-link]");
 
     function moveNavUnderline(target) {
         if (!navUnderline) return;
@@ -66,49 +70,65 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (navList) {
         navList.addEventListener("mouseleave", () => {
-            moveNavUnderline(document.querySelector(".nav-links .nav-link.active"));
+            moveNavUnderline(document.querySelector(".nav-links .nav-link.is-current"));
         });
     }
 
-    /* ============================
-       ACTIVE NAV LINK HIGHLIGHTING
-    ============================ */
-    const sections = document.querySelectorAll("section[id]");
-
-    window.addEventListener("scroll", function () {
+    /* One scroll-spy feeds the desktop nav, the drawer and the footer. */
+    function getCurrentSection() {
         let current = "";
+        const marker = window.scrollY + 120;
         sections.forEach(section => {
-            const sectionTop = section.offsetTop - 100;
-            if (window.scrollY >= sectionTop) {
-                current = section.getAttribute("id");
-            }
+            if (marker >= section.offsetTop) current = section.id;
         });
-
-        let activeLink = null;
-        navLinks.forEach(link => {
-            link.classList.remove("active");
-            if (link.getAttribute("href") === "#" + current) {
-                link.classList.add("active");
-                activeLink = link;
-            }
-        });
-
-        if (!document.querySelector(".nav-links .nav-link:hover")) {
-            moveNavUnderline(activeLink);
-        }
-    });
-
-    window.addEventListener("load", () => {
-        moveNavUnderline(document.querySelector(".nav-links .nav-link.active"));
-    });
-    if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-            moveNavUnderline(document.querySelector(".nav-links .nav-link.active"));
-        });
+        return current;
     }
-    window.addEventListener("resize", () => {
-        moveNavUnderline(document.querySelector(".nav-links .nav-link.active"));
-    });
+
+    function getActiveProgram(sectionId) {
+        if (sectionId !== "programs" || !programCards.length) return "";
+        let active = programCards[0].id;
+        programCards.forEach(card => {
+            if (card.getBoundingClientRect().top <= 150) active = card.id;
+        });
+        return active;
+    }
+
+    function syncNav() {
+        const current = getCurrentSection();
+        const activeProgram = getActiveProgram(current);
+
+        navTargets.forEach(link => {
+            const match = link.getAttribute("data-nav-section") === current;
+            link.classList.toggle("is-current", match);
+            if (match) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+
+        programLinks.forEach(link => {
+            const match = link.getAttribute("data-program-link") === activeProgram;
+            link.classList.toggle("is-current", match);
+            if (match) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+
+        if (!document.querySelector(".nav-links .nav-link:hover, .nav-links .nav-link:focus-visible")) {
+            moveNavUnderline(document.querySelector(".nav-links .nav-link.is-current"));
+        }
+    }
+
+    window.addEventListener("scroll", syncNav, { passive: true });
+    window.addEventListener("load", syncNav);
+    window.addEventListener("resize", syncNav);
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncNav);
+    }
+    syncNav();
 
     /* ============================
        LAYERED DRAWER
@@ -354,6 +374,240 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* ============================
+       3D ORBITAL HERO CAROUSEL
+    ============================ */
+    const orbitCarousel = document.getElementById("orbitCarousel");
+    if (orbitCarousel) {
+        const orbitRing = document.getElementById("orbitRing");
+        const orbitViewport = document.getElementById("orbitViewport");
+        const orbitStatus = document.getElementById("orbitStatus");
+        const orbitIndex = document.getElementById("orbitIndex");
+        const orbitTotal = document.getElementById("orbitTotal");
+        const orbitSlides = Array.from(orbitRing.querySelectorAll(".orbit-slide"));
+        const orbitDots = Array.from(orbitCarousel.querySelectorAll(".orbit-dot"));
+        const orbitNext = orbitCarousel.querySelector(".orbit-control--next");
+        const orbitPrev = orbitCarousel.querySelector(".orbit-control--prev");
+        const orbitHint = orbitCarousel.querySelector(".orbit-hint");
+        const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const slideCount = orbitSlides.length;
+        const step = 360 / slideCount;
+        let activeIndex = 0;
+        let rotation = 0;
+        let hoverTimer = null;
+
+        orbitCarousel.style.setProperty("--orbit-step", step + "deg");
+        if (orbitTotal) orbitTotal.textContent = String(slideCount).padStart(2, "0");
+
+        // Keep the ring radius proportional to the card width. This stops
+        // neighbouring cards from cutting through the front frame while still
+        // letting them peek in from the sides at every viewport size.
+        // Measure the viewport rather than the slide: the reduced-motion
+        // fallback stretches slides to 100%, which would inflate the radius.
+        function syncOrbitRadius() {
+            if (!orbitViewport) return;
+            const viewportWidth = orbitViewport.clientWidth;
+            if (!viewportWidth) return;
+            const cardWidth = viewportWidth * 0.68;
+            orbitCarousel.style.setProperty("--orbit-radius", Math.round(cardWidth * 0.87) + "px");
+        }
+        syncOrbitRadius();
+
+        let resizeTick = false;
+        window.addEventListener("resize", () => {
+            if (resizeTick) return;
+            resizeTick = true;
+            window.requestAnimationFrame(() => {
+                syncOrbitRadius();
+                resizeTick = false;
+            });
+        });
+
+        const normalise = value => ((value % slideCount) + slideCount) % slideCount;
+        const pad = value => String(value).padStart(2, "0");
+        const reducedMotion = () => motionQuery.matches &&
+            !document.documentElement.classList.contains("force-motion");
+
+        function syncOrbitHint() {
+            if (!orbitHint) return;
+            orbitHint.textContent = reducedMotion()
+                ? "Swipe or use the arrows"
+                : "Hover or swipe to orbit";
+        }
+        syncOrbitHint();
+        // Keep the hint honest if motion is toggled at runtime (e.g. the dev
+        // preview's motion switch adds/removes the force-motion class).
+        new MutationObserver(syncOrbitHint).observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["class"]
+        });
+
+        function render(announce) {
+            orbitRing.style.setProperty("--orbit-rot", rotation + "deg");
+
+            orbitSlides.forEach((slide, i) => {
+                const front = i === activeIndex;
+                let distance = i - activeIndex;
+                if (distance > slideCount / 2) distance -= slideCount;
+                if (distance < -slideCount / 2) distance += slideCount;
+
+                slide.classList.toggle("is-front", front);
+                // Keep the front frame above its neighbours and the nearest
+                // neighbours above the ones that have already curved away.
+                slide.style.zIndex = String(60 - Math.abs(distance) * 10);
+                if (front) {
+                    slide.removeAttribute("aria-hidden");
+                } else {
+                    slide.setAttribute("aria-hidden", "true");
+                }
+            });
+
+            orbitDots.forEach((dot, i) => {
+                const front = i === activeIndex;
+                dot.classList.toggle("is-active", front);
+                dot.setAttribute("aria-pressed", front ? "true" : "false");
+            });
+
+            if (orbitIndex) orbitIndex.textContent = pad(activeIndex + 1);
+
+            if (announce && orbitStatus) {
+                const caption = orbitSlides[activeIndex].getAttribute("data-caption") || "";
+                orbitStatus.textContent = "Image " + (activeIndex + 1) + " of " + slideCount + ": " + caption;
+            }
+        }
+
+        function goTo(targetIndex, direction, announce) {
+            if (!slideCount) return;
+            const target = normalise(targetIndex);
+            let delta;
+
+            if (direction === "next") {
+                delta = 1;
+            } else if (direction === "prev") {
+                delta = -1;
+            } else {
+                delta = target - activeIndex;
+                const half = slideCount / 2;
+                if (delta > half) delta -= slideCount;
+                if (delta < -half) delta += slideCount;
+                if (delta === 0) return;
+            }
+
+            // The ring turns the opposite way to the travel direction, so the
+            // current frame curves left as the next one arrives from the right.
+            rotation -= delta * step;
+            activeIndex = normalise(activeIndex + delta);
+            render(announce !== false);
+        }
+
+        function nextImage() { goTo(activeIndex + 1, "next"); }
+        function prevImage() { goTo(activeIndex - 1, "prev"); }
+
+        function stopHover() {
+            if (hoverTimer !== null) {
+                window.clearInterval(hoverTimer);
+                hoverTimer = null;
+            }
+        }
+
+        function startHover() {
+            if (hoverTimer !== null || reducedMotion()) return;
+            // Give the first frame a nudge, then keep a slow orbit while the
+            // pointer stays over the image. Moving away stops it immediately.
+            nextImage();
+            hoverTimer = window.setInterval(() => {
+                if (document.hidden) return;
+                nextImage();
+            }, 3200);
+        }
+
+        if (orbitNext) orbitNext.addEventListener("click", nextImage);
+        if (orbitPrev) orbitPrev.addEventListener("click", prevImage);
+
+        orbitDots.forEach(dot => {
+            dot.addEventListener("click", () => {
+                const target = parseInt(dot.getAttribute("data-orbit-to"), 10);
+                if (!Number.isNaN(target)) goTo(target);
+            });
+        });
+
+        if (orbitViewport) {
+            orbitViewport.addEventListener("pointerenter", event => {
+                if (event.pointerType === "mouse") startHover();
+            });
+            orbitViewport.addEventListener("pointerleave", event => {
+                if (event.pointerType === "mouse") stopHover();
+            });
+
+            // Touch/pen: horizontal swipe changes frame; a tap advances.
+            let swipeStartX = 0;
+            let swipeStartY = 0;
+            let swipeStartTime = 0;
+            let swipePointerId = null;
+
+            orbitViewport.addEventListener("pointerdown", event => {
+                if (event.pointerType === "mouse") return;
+                stopHover();
+                swipeStartX = event.clientX;
+                swipeStartY = event.clientY;
+                swipeStartTime = performance.now();
+                swipePointerId = event.pointerId;
+            });
+
+            const endSwipe = event => {
+                if (swipePointerId === null || event.pointerId !== swipePointerId) return;
+                const dx = event.clientX - swipeStartX;
+                const dy = event.clientY - swipeStartY;
+                const elapsed = performance.now() - swipeStartTime;
+                swipePointerId = null;
+
+                if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+                    if (dx < 0) nextImage();
+                    else prevImage();
+                } else if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && elapsed < 650) {
+                    nextImage();
+                }
+            };
+
+            orbitViewport.addEventListener("pointerup", endSwipe);
+            orbitViewport.addEventListener("pointercancel", () => { swipePointerId = null; });
+        }
+
+        orbitCarousel.addEventListener("keydown", event => {
+            if (event.key === "ArrowRight") {
+                event.preventDefault();
+                stopHover();
+                nextImage();
+            } else if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                stopHover();
+                prevImage();
+            } else if (event.key === "Home") {
+                event.preventDefault();
+                stopHover();
+                goTo(0);
+            } else if (event.key === "End") {
+                event.preventDefault();
+                stopHover();
+                goTo(slideCount - 1);
+            }
+        });
+
+        orbitCarousel.addEventListener("focusin", stopHover);
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) stopHover();
+        });
+        if (typeof motionQuery.addEventListener === "function") {
+            motionQuery.addEventListener("change", () => {
+                if (reducedMotion()) stopHover();
+                syncOrbitHint();
+                window.requestAnimationFrame(syncOrbitRadius);
+            });
+        }
+
+        render(false);
+    }
+
+    /* ============================
        CARD SPOTLIGHT + HERO PARALLAX
     ============================ */
     if (document.querySelector(".project-card, .news-card, #heroStage")) {
@@ -433,54 +687,138 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     /* ============================
+       NEWS STORY MODAL
+    ============================ */
+    const newsModalEl = document.getElementById('newsModal');
+    const newsCards = document.querySelectorAll('.news-card[data-news-title]');
+
+    if (newsModalEl && newsCards.length > 0) {
+        const newsModal = new bootstrap.Modal(newsModalEl);
+        const setNewsText = (id, value) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value || '';
+        };
+
+        newsCards.forEach(card => {
+            const openStory = (event) => {
+                event.preventDefault();
+
+                setNewsText('newsModalTitle', card.getAttribute('data-news-title'));
+                setNewsText('newsModalDate', card.getAttribute('data-news-date'));
+                setNewsText('newsModalCat', card.getAttribute('data-news-cat') || 'News');
+                setNewsText('newsModalLead', card.getAttribute('data-news-lead'));
+                setNewsText('newsModalBody', card.getAttribute('data-news-body'));
+
+                const image = document.getElementById('newsModalImage');
+                if (image) {
+                    image.src = card.getAttribute('data-news-image') || 'images/news-workshop.jpg';
+                    image.alt = card.getAttribute('data-news-alt') || '';
+                }
+
+                newsModal.show();
+            };
+
+            card.querySelectorAll('[data-news-open]').forEach(link => {
+                link.addEventListener('click', openStory);
+            });
+        });
+    }
+
+    /* ============================
        SMOOTH SCROLL FOR ANCHORS
     ============================ */
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
             const href = this.getAttribute("href");
-            if (href !== "#") {
-                const target = document.querySelector(href);
-                if (target) {
-                    e.preventDefault();
-                    const offsetTop = target.offsetTop - 84;
-                    window.scrollTo({
-                        top: offsetTop,
-                        behavior: "smooth"
-                    });
-                }
+            if (href === "#") return;
+            const target = document.querySelector(href);
+            if (!target) return;
+
+            e.preventDefault();
+
+            const navbar = document.querySelector(".navbar");
+            const navHeight = navbar ? navbar.getBoundingClientRect().height : 80;
+            const offset = navHeight + 18;
+            const top = target.getBoundingClientRect().top + window.scrollY - offset;
+
+            window.scrollTo({
+                top: Math.max(0, top),
+                behavior: "smooth"
+            });
+
+            // Keep the address bar shareable without triggering a second jump.
+            try {
+                history.pushState(null, "", href);
+            } catch (err) {
+                /* file:// previews can block pushState; ignoring is harmless */
             }
         });
     });
 
     /* ============================
-       FORM SUBMISSION PREVENTION
-       (Placeholder for backend)
+       FORMS → EMAIL HANDOFF
+       No backend yet, so each form opens the visitor's
+       email app with a fully composed message.
     ============================ */
+    const CONTACT_EMAIL = "info@peotechinitiative.org";
+
     document.querySelectorAll("form").forEach(form => {
+        const status = form.querySelector(".form-status") ||
+            form.parentElement.querySelector(".form-status");
+        const btn = form.querySelector("button[type='submit']");
+        const buttonLabel = btn ? btn.textContent.trim() : "";
+
         form.addEventListener("submit", function (e) {
-            // Prevent actual submission since there's no backend yet
             e.preventDefault();
 
-            // Simple visual feedback
-            const btn = this.querySelector("button[type='submit']");
-            const originalText = btn.innerText;
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                if (status) {
+                    status.dataset.state = "error";
+                    status.textContent = "Please fill in the required fields before sending.";
+                }
+                return;
+            }
 
-            btn.innerText = "Sending...";
-            btn.disabled = true;
+            const data = new FormData(form);
+            const field = (name) => (data.get(name) || "").toString().trim();
+            const isNewsletter = form.classList.contains("input-group");
+            const email = isNewsletter ? field("newsletter-email") : field("email");
 
-            setTimeout(() => {
-                btn.innerText = "Sent Successfully!";
-                btn.classList.remove("btn-primary", "btn-warning");
-                btn.classList.add("btn-success");
+            let subject;
+            let body;
 
-                setTimeout(() => {
-                    btn.innerText = originalText;
-                    btn.disabled = false;
-                    btn.classList.remove("btn-success");
-                    btn.classList.add(btn.closest(".newsletter") ? "btn-warning" : "btn-primary");
-                    this.reset();
-                }, 2000);
-            }, 1500);
+            if (isNewsletter) {
+                subject = "Newsletter subscription request";
+                body = "Hello PeoTech Initiative,\n\n" +
+                    "Please add this address to your newsletter:\n" +
+                    email + "\n\nThank you.";
+            } else {
+                subject = "[Website] " + (field("subject") || "New message");
+                body = field("message") + "\n\n—\n" +
+                    "Name: " + field("name") + "\n" +
+                    "Email: " + email;
+            }
+
+            const mailto = "mailto:" + CONTACT_EMAIL +
+                "?subject=" + encodeURIComponent(subject) +
+                "&body=" + encodeURIComponent(body);
+
+            window.location.href = mailto;
+
+            if (status) {
+                status.dataset.state = "ok";
+                status.textContent = isNewsletter
+                    ? "Opening your email app — send the message to finish subscribing."
+                    : "Opening your email app with your message ready to send.";
+            }
+
+            if (btn) {
+                btn.textContent = "Opening email…";
+                window.setTimeout(() => {
+                    btn.textContent = buttonLabel;
+                }, 2600);
+            }
         });
     });
 
