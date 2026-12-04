@@ -848,6 +848,20 @@ document.addEventListener("DOMContentLoaded", function () {
             mission3dStart();
         }
 
+        const missionTextCol = document.querySelector("#mission .row > .col-lg-7");
+        if (missionTextCol && "IntersectionObserver" in window) {
+            const missionTextObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    missionTextCol.classList.add("is-revealed");
+                    missionTextObserver.unobserve(missionTextCol);
+                });
+            }, { threshold: 0.2 });
+            missionTextObserver.observe(missionTextCol);
+        } else if (missionTextCol) {
+            missionTextCol.classList.add("is-revealed");
+        }
+
         mission3dSceneEl.addEventListener("pointermove", mission3dPointerMove);
         mission3dSceneEl.addEventListener("pointerleave", mission3dPointerLeave);
         window.addEventListener("resize", mission3dResize);
