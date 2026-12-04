@@ -1318,32 +1318,6 @@ body.drawer-open { overflow: hidden; }
     }
 }
 
-/* ---------- MISSION & VISION — 3D NETWORK SPHERE ---------- */
-.mission-3d-scene {
-    position: relative;
-    width: 100%;
-    max-width: 460px;
-    aspect-ratio: 1 / 1;
-    margin-inline: auto;
-}
-.mission-3d-scene canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-#mission .row > .col-lg-7 {
-    opacity: 0;
-    transform: translateY(26px);
-    transition: opacity 1s var(--ease), transform 1s var(--ease);
-}
-#mission .row > .col-lg-7.is-revealed {
-    opacity: 1;
-    transform: none;
-}
-
 /* ---------- 8. CARDS ---------- */
 .info-card,
 .value-card,
