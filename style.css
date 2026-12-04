@@ -1063,37 +1063,6 @@ body.drawer-open { overflow: hidden; }
     border: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    html:not(.force-motion) .orbit-viewport {
-        -webkit-mask-image: none;
-        mask-image: none;
-    }
-    html:not(.force-motion) .orbit-ring {
-        transform: none;
-        transition: none;
-    }
-    html:not(.force-motion) .orbit-slide {
-        width: 100%;
-        transform: translate(-50%, -50%);
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity .25s linear;
-    }
-    html:not(.force-motion) .orbit-slide.is-front {
-        opacity: 1;
-        pointer-events: auto;
-    }
-    html:not(.force-motion) .orbit-count {
-        right: 18px;
-    }
-    html:not(.force-motion) .orbit-slide::before,
-    html:not(.force-motion) .orbit-slide .orbit-tag,
-    html:not(.force-motion) .orbit-control,
-    html:not(.force-motion) .orbit-dot {
-        transition: none;
-    }
-}
-
 @keyframes heroRise {
     from { opacity: 0; transform: translateY(26px); }
     to { opacity: 1; transform: none; }

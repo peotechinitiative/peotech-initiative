@@ -4,7 +4,7 @@
 - **Orbital carousel replaces the single hero photo.** Six existing community images sit on a real CSS 3D ring (`perspective: 1400px`, `preserve-3d`, `translateZ` radius) so the front frame curves away to the left while the next frame sweeps in from the right along the same circular path.
 - **Interaction**: pointer hover orbits continuously every 3.2s (stopping the moment the pointer leaves), plus prev/next buttons, six dots, `←`/`→`/`Home`/`End` keys, touch swipe and tap. Shortest-arc navigation keeps dot jumps to a single turn, and the sequence loops indefinitely.
 - **Presentation**: consistent 4:3.7 frames and 30px radii, dimmed side frames, gold ground shadow, glass `01 / 06` count and a glass control pill; the ring radius is recalculated from the viewport on resize so side frames peek correctly at every breakpoint.
-- **Accessibility**: a live region announces the active image; non-front frames are `aria-hidden`; reduced-motion visitors get a static stacked crossfade with working manual controls and no 3D or hover auto-advance. Unlike the rest of the site's always-on motion, this carousel honours `prefers-reduced-motion`. The dev preview can opt back into motion with `?motion=1`.
+- **Accessibility**: a live region announces the active image; non-front frames are `aria-hidden`; the viewport is keyboard-focusable. Motion plays for every visitor, matching the site-wide always-on motion policy — the carousel does not fall back to a static image when the OS requests reduced motion.
 - **Preserved**: `#heroStage` keeps its scroll parallax; the background hero slideshow, nav/drawer, modals and forms are untouched.
 - Status: implemented locally and verified in the preview; **not pushed yet**.
 
@@ -87,7 +87,7 @@ All temporary images are on-theme, royalty-free Unsplash photos depicting:
 - ✅ Desktop 1440px: no horizontal overflow, no console errors, nav/scroll-spy and project/news modals verified
 - ✅ Mobile 390px and 320px: drawer, Programs layer, anchor landing and forms fit without horizontal overflow
 - ✅ Tablet 768px: layout and drawer verified
-- ✅ Motion runs regardless of OS reduced-motion setting (by request), except the hero carousel, which falls back to a static crossfade
+- ✅ Motion runs regardless of OS reduced-motion setting (by request), including the hero carousel
 - ✅ Hero carousel: next/prev, dots, keyboard, touch swipe and hover auto-advance verified; all six images load; no overlap or horizontal overflow at 1440/768/390/320
 - ✅ Lazy images loaded, no duplicate IDs, no missing anchor targets, social links resolve
 

@@ -4,13 +4,6 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    /* Preview escape hatch: add ?motion to a URL to force motion on
-       even when the OS asks for reduced motion. Default stays accessible. */
-    const forceMotion = new URLSearchParams(window.location.search).has("motion");
-    if (forceMotion) {
-        document.documentElement.classList.add("force-motion");
-    }
-
     /* ============================
        AOS INITIALIZATION
     ============================ */
@@ -387,8 +380,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const orbitDots = Array.from(orbitCarousel.querySelectorAll(".orbit-dot"));
         const orbitNext = orbitCarousel.querySelector(".orbit-control--next");
         const orbitPrev = orbitCarousel.querySelector(".orbit-control--prev");
-        const orbitHint = orbitCarousel.querySelector(".orbit-hint");
-        const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
         const slideCount = orbitSlides.length;
         const step = 360 / slideCount;
         let activeIndex = 0;
@@ -424,22 +415,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const normalise = value => ((value % slideCount) + slideCount) % slideCount;
         const pad = value => String(value).padStart(2, "0");
-        const reducedMotion = () => motionQuery.matches &&
-            !document.documentElement.classList.contains("force-motion");
-
-        function syncOrbitHint() {
-            if (!orbitHint) return;
-            orbitHint.textContent = reducedMotion()
-                ? "Swipe or use the arrows"
-                : "Hover or swipe to orbit";
-        }
-        syncOrbitHint();
-        // Keep the hint honest if motion is toggled at runtime (e.g. the dev
-        // preview's motion switch adds/removes the force-motion class).
-        new MutationObserver(syncOrbitHint).observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["class"]
-        });
 
         function render(announce) {
             orbitRing.style.setProperty("--orbit-rot", rotation + "deg");
@@ -510,7 +485,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         function startHover() {
-            if (hoverTimer !== null || reducedMotion()) return;
+            if (hoverTimer !== null) return;
             // Give the first frame a nudge, then keep a slow orbit while the
             // pointer stays over the image. Moving away stops it immediately.
             nextImage();
@@ -596,14 +571,6 @@ document.addEventListener("DOMContentLoaded", function () {
         document.addEventListener("visibilitychange", () => {
             if (document.hidden) stopHover();
         });
-        if (typeof motionQuery.addEventListener === "function") {
-            motionQuery.addEventListener("change", () => {
-                if (reducedMotion()) stopHover();
-                syncOrbitHint();
-                window.requestAnimationFrame(syncOrbitRadius);
-            });
-        }
-
         render(false);
     }
 
