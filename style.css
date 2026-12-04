@@ -1164,6 +1164,143 @@ body.drawer-open { overflow: hidden; }
     transform: rotate(-45deg);
 }
 
+/* Who We Are — full-bleed diagonal photo */
+#about.about-diagonal { overflow: hidden; }
+
+@media (min-width: 992px) {
+    #about.about-diagonal {
+        --about-p: .5;
+        --about-cut: 16%;
+        --about-edge-angle: 7.3deg;
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 100vh;
+        padding: clamp(76px, 8vw, 124px) 0;
+    }
+
+    #about.about-diagonal > .container {
+        position: static;
+        width: 100%;
+    }
+
+    #about.about-diagonal .row {
+        position: static;
+        --bs-gutter-x: 0;
+    }
+
+    /* The photo leaves the grid and fills the left half of the screen. */
+    #about.about-diagonal .row > .col-lg-6:first-child {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 48vw;
+        max-width: none;
+        padding: 0;
+        margin: 0;
+        z-index: 0;
+    }
+
+    #about.about-diagonal .row > .col-lg-6:last-child {
+        position: relative;
+        z-index: 2;
+        width: 50%;
+        margin-left: auto;
+        padding: 0 clamp(16px, 2vw, 28px) 0 clamp(36px, 4.5vw, 76px);
+    }
+
+    #about.about-diagonal .about-media {
+        position: absolute;
+        inset: 0;
+        margin: 0;
+    }
+
+    #about.about-diagonal .about-imgwrap {
+        position: absolute;
+        inset: 0;
+        border-radius: 0;
+        box-shadow: none;
+        -webkit-clip-path: polygon(0 0, 100% 0, calc(100% - var(--about-cut)) 100%, 0 100%);
+        clip-path: polygon(0 0, 100% 0, calc(100% - var(--about-cut)) 100%, 0 100%);
+    }
+
+    #about.about-diagonal .about-imgwrap img {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        object-position: 32% 28%;
+        transform: translate3d(calc((var(--about-p) - .5) * -4%), calc((var(--about-p) - .5) * 5%), 0) scale(1.09);
+        transition: transform .2s linear;
+        will-change: transform;
+    }
+
+    #about.about-diagonal .about-media:hover .about-imgwrap img {
+        transform: translate3d(calc((var(--about-p) - .5) * -4%), calc((var(--about-p) - .5) * 5%), 0) scale(1.09);
+    }
+
+    /* Gold line running along the diagonal cut. */
+    #about.about-diagonal .about-media::after {
+        content: "";
+        position: absolute;
+        z-index: 3;
+        top: 50%;
+        left: 92%;
+        width: 2px;
+        height: 104%;
+        background: linear-gradient(180deg, transparent, var(--gold) 10%, var(--gold) 90%, transparent);
+        box-shadow: 0 0 22px rgba(233, 162, 59, .45);
+        transform: translate(-50%, -50%) rotate(var(--about-edge-angle));
+        transform-origin: center;
+        opacity: .85;
+        pointer-events: none;
+        transition: opacity .7s var(--ease) .5s;
+    }
+
+    #about.about-diagonal .about-badge {
+        left: clamp(24px, 5vw, 88px);
+        right: auto;
+        bottom: clamp(30px, 6vh, 72px);
+        z-index: 2;
+    }
+
+    /* Diagonal curtain reveal the first time the section is seen. */
+    .js #about.about-diagonal .about-imgwrap {
+        transition: clip-path 1.15s var(--ease);
+    }
+    .js #about.about-diagonal:not(.is-revealed) .about-imgwrap {
+        -webkit-clip-path: polygon(0 0, 34% 0, 20% 100%, 0 100%);
+        clip-path: polygon(0 0, 34% 0, 20% 100%, 0 100%);
+    }
+    .js #about.about-diagonal:not(.is-revealed) .about-media::after {
+        opacity: 0;
+        transition: none;
+    }
+}
+
+@media (max-width: 991.98px) {
+    #about.about-diagonal .about-media {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        margin-right: 0;
+        margin-bottom: 48px;
+    }
+
+    #about.about-diagonal .about-imgwrap {
+        border-radius: 0;
+        -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%, 0 90%);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 90%);
+    }
+
+    #about.about-diagonal .about-imgwrap img {
+        transform: translate3d(calc((var(--about-p, .5) - .5) * -2%), calc((var(--about-p, .5) - .5) * 2.5%), 0) scale(1.06);
+        transition: transform .2s linear;
+        will-change: transform;
+    }
+
+    #about.about-diagonal .about-media:hover .about-imgwrap img {
+        transform: translate3d(calc((var(--about-p, .5) - .5) * -2%), calc((var(--about-p, .5) - .5) * 2.5%), 0) scale(1.06);
+    }
+}
+
 /* ---------- 8. CARDS ---------- */
 .info-card,
 .value-card,

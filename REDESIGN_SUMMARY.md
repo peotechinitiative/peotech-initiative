@@ -54,7 +54,7 @@ All temporary images are on-theme, royalty-free Unsplash photos depicting:
 
 ### 4. Restructured Sections
 - **Hero**: Split layout — copy left, 3D orbital image carousel right; hero orb animation, floating location chip, animated gradient orbs, subtle grid overlay
-- **About**: Founder facilitator in the community training scene, with the organization's mission and values beneath; hover scales the image
+- **About**: Full-screen diagonal photo panel — the founder/facilitator scene bleeds edge-to-edge on the left, cut by a 16% diagonal edge with a gold seam; the diagonal curtain wipes open on first view and the photo drifts diagonally on scroll, while the mission/values column stays in place. Stacks to a full-bleed diagonal-masked photo above the text on tablet/mobile
 - **Projects**: 7/5 "feature + two stacked" grid; feature cards have photo media panel + navy/green/purple icon panels; mini-cards use inline SVG icons only; hover lifts card + expands shadow; modal reads `data-icon`/`data-tone`/`data-tag`/`data-details`
 - **News**: Photo-led cards with date/category chips (15 JUL, 22 JUL, 28 JUL), motion on hover (lift + shadow + img scale)
 - **Partners**: Wordmark badges (TechAid, Green Future, EduFirst, Code Nigeria) replacing grayscale logos; color on hover
@@ -77,11 +77,11 @@ All temporary images are on-theme, royalty-free Unsplash photos depicting:
 ### 7. Key File Changes
 - **`index.html`**: Shared nav/drawer/footer destinations, program anchor IDs, news story data + modal, real Instagram/TikTok links, form notes/status, canonical/OG/Twitter/JSON-LD metadata, hero and founder imagery
 - **`style.css`**: Morphing nav, layered drawer, synced active states, program target highlight, news modal media, form status/note styling, responsive rules, motion system
-- **`script.js`**: Shared scroll-spy for nav/drawer/footer, sliding underline, program deep-link tracking, news modal, email-handoff forms, anchor scrolling with hash updates, 3D orbital carousel (hover/dots/keys/swipe, reduced-motion fallback), hero parallax/slideshow, project modal
+- **`script.js`**: Shared scroll-spy for nav/drawer/footer, sliding underline, program deep-link tracking, news modal, email-handoff forms, anchor scrolling with hash updates, 3D orbital carousel (hover/dots/keys/swipe), About diagonal scroll motion, hero parallax/slideshow, project modal
 
 ### 8. Deployment
 - Live at **https://peotechinitiative.github.io/peotech-initiative/** (project subpath)
-- Previous upgrade shipped as commit `148006b`; the integration pass above is implemented locally and still needs a commit/push after review
+- Previous upgrade shipped as `148006b`; carousel and integrations shipped as `5447e3b`; always-on carousel motion fixed in `cab44ec` + cache-busted asset links in `6bafe1f`; About diagonal upgrade shipped after that
 
 ## Browser Testing
 - ✅ Desktop 1440px: no horizontal overflow, no console errors, nav/scroll-spy and project/news modals verified
@@ -90,6 +90,7 @@ All temporary images are on-theme, royalty-free Unsplash photos depicting:
 - ✅ Motion runs regardless of OS reduced-motion setting (by request), including the hero carousel
 - ✅ Hero carousel: next/prev, dots, keyboard, touch swipe and hover auto-advance verified; all six images load; no overlap or horizontal overflow at 1440/768/390/320
 - ✅ Lazy images loaded, no duplicate IDs, no missing anchor targets, social links resolve
+- ✅ About diagonal panel: curtain reveal + scroll drift verified at 1440/1280/1024/768/390; no horizontal overflow; gold seam follows the computed 16% cut; badge readable at every width
 
 ## Files Modified
 - `peotech-initiative/index.html` — integrated nav/drawer/footer, program anchors, news modal, forms, social links, SEO metadata
@@ -98,4 +99,4 @@ All temporary images are on-theme, royalty-free Unsplash photos depicting:
 - `peotech-initiative/images/` — hero, program, news and founder photography; logo optimized to 85 KB
 
 ## Next Step
-Review the local preview, then commit and push the carousel + integration passes if approved. No live changes have been made since `148006b`.
+Live on `main`. Next pass: review the About diagonal on a real device and refresh if the old cached bundle appears.

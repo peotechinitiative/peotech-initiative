@@ -611,6 +611,61 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* ============================
+       WHO WE ARE — DIAGONAL SCROLL
+    ============================ */
+    const aboutDiagonal = document.getElementById("about");
+    if (aboutDiagonal && aboutDiagonal.classList.contains("about-diagonal")) {
+        const aboutMedia = aboutDiagonal.querySelector(".about-media");
+
+        function updateAboutMotion() {
+            const rect = aboutDiagonal.getBoundingClientRect();
+            const vh = window.innerHeight || 1;
+            const progress = (vh - rect.top) / (vh + rect.height);
+            aboutDiagonal.style.setProperty(
+                "--about-p",
+                Math.max(0, Math.min(1, progress)).toFixed(4)
+            );
+
+            // Match the gold edge to the 16% diagonal cut used in CSS.
+            if (aboutMedia) {
+                const w = aboutMedia.clientWidth;
+                const h = aboutMedia.clientHeight;
+                if (w && h) {
+                    const angle = Math.atan2(w * 0.16, h) * 180 / Math.PI;
+                    aboutDiagonal.style.setProperty("--about-edge-angle", angle.toFixed(2) + "deg");
+                }
+            }
+        }
+
+        let aboutTick = false;
+        function queueAboutMotion() {
+            if (aboutTick) return;
+            aboutTick = true;
+            window.requestAnimationFrame(() => {
+                updateAboutMotion();
+                aboutTick = false;
+            });
+        }
+
+        window.addEventListener("scroll", queueAboutMotion, { passive: true });
+        window.addEventListener("resize", queueAboutMotion);
+        updateAboutMotion();
+
+        if ("IntersectionObserver" in window) {
+            const aboutObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    aboutDiagonal.classList.add("is-revealed");
+                    aboutObserver.unobserve(aboutDiagonal);
+                });
+            }, { threshold: 0.18 });
+            aboutObserver.observe(aboutDiagonal);
+        } else {
+            aboutDiagonal.classList.add("is-revealed");
+        }
+    }
+
+    /* ============================
        PROJECT DETAIL MODAL
     ============================ */
     const projectOpens = document.querySelectorAll('.project-open');
