@@ -1318,6 +1318,22 @@ body.drawer-open { overflow: hidden; }
     }
 }
 
+/* ---------- MISSION & VISION — 3D NETWORK SPHERE ---------- */
+.mission-3d-scene {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 1 / 1;
+    margin-inline: auto;
+}
+.mission-3d-scene canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
 /* ---------- 8. CARDS ---------- */
 .info-card,
 .value-card,

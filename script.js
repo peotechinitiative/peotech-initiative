@@ -667,6 +667,200 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     /* ============================
+       MISSION & VISION — 3D NETWORK SPHERE
+    ============================ */
+    const mission3dSceneEl = document.getElementById("mission3d");
+    const mission3dCanvasEl = document.getElementById("mission3dCanvas");
+
+    if (mission3dCanvasEl && mission3dSceneEl) {
+        const mission3dCtx = mission3dCanvasEl.getContext("2d");
+        let mission3dW = 0;
+        let mission3dH = 0;
+        let mission3dRadius = 0;
+        let mission3dRotX = 0;
+        let mission3dRotY = 0;
+        let mission3dTiltX = 0;
+        let mission3dTiltY = 0;
+        let mission3dTargetX = 0;
+        let mission3dTargetY = 0;
+        let mission3dRaf = null;
+        let mission3dLast = 0;
+        let mission3dRunning = false;
+        const mission3dReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const MISSION3D_COLORS = ["#0e7c86", "#10b981", "#22d3ee", "#e9a23b"];
+
+        function mission3dResize() {
+            const rect = mission3dSceneEl.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            mission3dW = Math.max(1, Math.round(rect.width * dpr));
+            mission3dH = Math.max(1, Math.round(rect.height * dpr));
+            mission3dCanvasEl.width = mission3dW;
+            mission3dCanvasEl.height = mission3dH;
+            mission3dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            mission3dRadius = Math.max(20, Math.min(mission3dW, mission3dH) / 2 * 0.78);
+        }
+
+        function mission3dProject(p, cx, cy) {
+            const cy2 = Math.cos(mission3dRotY), sy2 = Math.sin(mission3dRotY);
+            const x1 = p.x * cy2 + p.z * sy2;
+            const z1 = -p.x * sy2 + p.z * cy2;
+            const cx2 = Math.cos(mission3dRotX), sx2 = Math.sin(mission3dRotX);
+            const y1 = p.y * cx2 - z1 * sx2;
+            const z2 = p.y * sx2 + z1 * cx2;
+            const f = 1 / (1 + z2 / (mission3dRadius * 1.8));
+            return { x: cx + x1 * mission3dRadius * f, y: cy + y1 * mission3dRadius * f, z: z2 * f };
+        }
+
+        function mission3dDraw(now) {
+            const t = now / 1000;
+            const cx = mission3dW / 2;
+            const cy = mission3dH / 2 + Math.sin(t * 0.5) * mission3dH * 0.012;
+            const steps = 20;
+            const steps2 = 28;
+
+            mission3dCtx.clearRect(0, 0, mission3dW, mission3dH);
+
+            const project = (u, v) => {
+                const p = {
+                    x: Math.cos(v) * Math.sin(u),
+                    y: Math.cos(v) * Math.cos(u),
+                    z: Math.sin(v)
+                };
+                return mission3dProject(p, cx, cy);
+            };
+
+            mission3dCtx.lineWidth = 1;
+            mission3dCtx.strokeStyle = "rgba(14, 124, 134, 0.55)";
+            mission3dCtx.beginPath();
+            for (let i = 0; i <= steps; i++) {
+                const v = -Math.PI / 2 + (i / steps) * Math.PI;
+                let first = true;
+                for (let j = 0; j <= steps2; j++) {
+                    const u = -Math.PI + (j / steps2) * Math.PI * 2;
+                    const pt = project(u, v);
+                    if (first) { mission3dCtx.moveTo(pt.x, pt.y); first = false; }
+                    else mission3dCtx.lineTo(pt.x, pt.y);
+                }
+            }
+            mission3dCtx.stroke();
+
+            mission3dCtx.strokeStyle = "rgba(34, 211, 238, 0.4)";
+            mission3dCtx.beginPath();
+            for (let i = 0; i <= steps; i++) {
+                const u = -Math.PI + (i / steps) * Math.PI * 2;
+                let first = true;
+                for (let j = 0; j <= steps; j++) {
+                    const v = -Math.PI / 2 + (j / steps) * Math.PI;
+                    const pt = project(u, v);
+                    if (first) { mission3dCtx.moveTo(pt.x, pt.y); first = false; }
+                    else mission3dCtx.lineTo(pt.x, pt.y);
+                }
+            }
+            mission3dCtx.stroke();
+
+            // Interconnected glowing nodes on the sphere.
+            const nodeAngles = [
+                { u: 0.4, v: 0.5 }, { u: 2.2, v: 0.35 }, { u: 4.0, v: -0.45 },
+                { u: 5.4, v: 0.55 }, { u: 1.4, v: -0.6 }, { u: 3.2, v: -0.1 },
+                { u: 5.9, v: -0.35 }
+            ];
+            const nodePts = nodeAngles.map(a => project(a.u, a.v));
+            for (let i = 0; i < nodePts.length; i++) {
+                for (let j = i + 1; j < nodePts.length; j++) {
+                    const dx = nodePts[i].x - nodePts[j].x;
+                    const dy = nodePts[i].y - nodePts[j].y;
+                    const dd = Math.sqrt(dx * dx + dy * dy);
+                    if (dd < mission3dRadius * 0.55) {
+                        mission3dCtx.beginPath();
+                        mission3dCtx.moveTo(nodePts[i].x, nodePts[i].y);
+                        mission3dCtx.lineTo(nodePts[j].x, nodePts[j].y);
+                        mission3dCtx.strokeStyle = "rgba(16, 185, 129, 0.5)";
+                        mission3dCtx.lineWidth = 1.2;
+                        mission3dCtx.stroke();
+                    }
+                }
+            }
+            nodePts.forEach((p, i) => {
+                mission3dCtx.beginPath();
+                mission3dCtx.arc(p.x, p.y, 2.4, 0, Math.PI * 2);
+                mission3dCtx.fillStyle = MISSION3D_COLORS[i % MISSION3D_COLORS.length];
+                mission3dCtx.shadowColor = MISSION3D_COLORS[i % MISSION3D_COLORS.length];
+                mission3dCtx.shadowBlur = 10;
+                mission3dCtx.fill();
+                mission3dCtx.shadowBlur = 0;
+            });
+
+            // Drifting particles.
+            mission3dCtx.fillStyle = "rgba(34, 211, 238, 0.55)";
+            for (let i = 0; i < 26; i++) {
+                const px = mission3dW / 2 + Math.cos(i * 1.7 + t * 0.25) * (mission3dRadius * 1.15);
+                const py = mission3dH / 2 + Math.sin(i * 2.3 + t * 0.4) * (mission3dRadius * 0.85);
+                mission3dCtx.beginPath();
+                mission3dCtx.arc(px, py, 1.2, 0, Math.PI * 2);
+                mission3dCtx.fill();
+            }
+        }
+
+        function mission3dFrame(now) {
+            if (!mission3dRunning) return;
+            mission3dRaf = requestAnimationFrame(mission3dFrame);
+            const dt = Math.min(0.05, (now - mission3dLast) / 1000);
+            mission3dLast = now;
+            mission3dRotY += dt * 0.14;
+            mission3dTiltX += (mission3dTargetX - mission3dTiltX) * Math.min(1, dt * 4);
+            mission3dTiltY += (mission3dTargetY - mission3dTiltY) * Math.min(1, dt * 4);
+            mission3dRotX = mission3dTiltX;
+            mission3dDraw(now);
+        }
+
+        function mission3dStart() {
+            if (mission3dRAF || mission3dReduced) return;
+            mission3dLast = performance.now();
+            mission3dRunning = true;
+            mission3dRaf = requestAnimationFrame(mission3dFrame);
+        }
+
+        function mission3dStop() {
+            if (mission3dRAF) cancelAnimationFrame(mission3dRAF);
+            mission3dRaf = null;
+            mission3dRunning = false;
+        }
+
+        function mission3dPointerMove(e) {
+            if (e.pointerType && e.pointerType !== "mouse") return;
+            const rect = mission3dSceneEl.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / (rect.width || 1) - 0.5;
+            const ny = (e.clientY - rect.top) / (rect.height || 1) - 0.5;
+            mission3dTargetX = Math.max(-0.6, Math.min(0.6, ny * 0.9));
+            mission3dTargetY = Math.max(-0.9, Math.min(0.9, nx * 1.1));
+        }
+
+        function mission3dPointerLeave() {
+            mission3dTargetX = 0;
+            mission3dTargetY = 0;
+        }
+
+        mission3dResize();
+        if (mission3dReduced) {
+            // Static frame for reduced-motion preferences — no continuous animation.
+            mission3dDraw(performance.now());
+        } else {
+            mission3dStart();
+        }
+
+        mission3dSceneEl.addEventListener("pointermove", mission3dPointerMove);
+        mission3dSceneEl.addEventListener("pointerleave", mission3dPointerLeave);
+        window.addEventListener("resize", mission3dResize);
+        window.addEventListener("orientationchange", mission3dResize);
+
+        const mission3dOnVisibility = () => {
+            if (document.hidden) mission3dStop();
+            else if (!mission3dReduced) mission3dStart();
+        };
+        document.addEventListener("visibilitychange", mission3dOnVisibility);
+    }
+
+    /* ============================
        PROJECT DETAIL MODAL
     ============================ */
     const projectOpens = document.querySelectorAll('.project-open');
