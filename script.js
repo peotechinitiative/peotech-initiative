@@ -620,18 +620,19 @@ document.addEventListener("DOMContentLoaded", function () {
         function updateAboutMotion() {
             const rect = aboutDiagonal.getBoundingClientRect();
             const vh = window.innerHeight || 1;
-            const progress = (vh - rect.top) / (vh + rect.height);
-            aboutDiagonal.style.setProperty(
-                "--about-p",
-                Math.max(0, Math.min(1, progress)).toFixed(4)
-            );
+            const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+            aboutDiagonal.style.setProperty("--about-p", progress);
 
-            // Match the gold edge to the 16% diagonal cut used in CSS.
+            // The diagonal outline sweeps with scroll — from a broad cut to a tight one.
+            const cutPct = Math.max(12, Math.min(34, 32 - 22 * progress));
+            aboutDiagonal.style.setProperty("--about-cut", cutPct + "%");
+
+            // Match the gold edge to the current diagonal cut.
             if (aboutMedia) {
                 const w = aboutMedia.clientWidth;
                 const h = aboutMedia.clientHeight;
                 if (w && h) {
-                    const angle = Math.atan2(w * 0.16, h) * 180 / Math.PI;
+                    const angle = Math.atan2((w * cutPct) / 100, h) * 180 / Math.PI;
                     aboutDiagonal.style.setProperty("--about-edge-angle", angle.toFixed(2) + "deg");
                 }
             }

@@ -3,6 +3,19 @@
    Refined navy + gold visual language
    ============================================================ */
 
+/* Registered custom properties so scroll-driven values can transition. */
+@property --about-p {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0.5;
+}
+
+@property --about-cut {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 16%;
+}
+
 /* ---------- 1. TOKENS ---------- */
 :root {
     /* Brand */
@@ -1206,6 +1219,10 @@ body.drawer-open { overflow: hidden; }
         width: 50%;
         margin-left: auto;
         padding: 0 clamp(16px, 2vw, 28px) 0 clamp(36px, 4.5vw, 76px);
+        /* Copy rides the same scroll progress as the photo — slides in from the right. */
+        opacity: calc(0.2 + 0.8 * var(--about-p, 0.5));
+        transform: translate3d(calc((1 - var(--about-p, 0.5)) * 44px), 0, 0);
+        transition: opacity 1s var(--ease), transform 1s var(--ease);
     }
 
     #about.about-diagonal .about-media {
@@ -1228,13 +1245,13 @@ body.drawer-open { overflow: hidden; }
         height: 100%;
         aspect-ratio: auto;
         object-position: 32% 28%;
-        transform: translate3d(calc((var(--about-p) - .5) * -4%), calc((var(--about-p) - .5) * 5%), 0) scale(1.09);
+        transform: translate3d(calc((var(--about-p) - .5) * -7%), calc((var(--about-p) - .5) * -9%), 0) scale(1.14);
         transition: transform .2s linear;
         will-change: transform;
     }
 
     #about.about-diagonal .about-media:hover .about-imgwrap img {
-        transform: translate3d(calc((var(--about-p) - .5) * -4%), calc((var(--about-p) - .5) * 5%), 0) scale(1.09);
+        transform: translate3d(calc((var(--about-p) - .5) * -7%), calc((var(--about-p) - .5) * -9%), 0) scale(1.14);
     }
 
     /* Gold line running along the diagonal cut. */
@@ -1243,7 +1260,7 @@ body.drawer-open { overflow: hidden; }
         position: absolute;
         z-index: 3;
         top: 50%;
-        left: 92%;
+        left: calc(100% - var(--about-cut) / 2);
         width: 2px;
         height: 104%;
         background: linear-gradient(180deg, transparent, var(--gold) 10%, var(--gold) 90%, transparent);

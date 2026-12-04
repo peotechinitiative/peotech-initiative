@@ -54,7 +54,7 @@ All temporary images are on-theme, royalty-free Unsplash photos depicting:
 
 ### 4. Restructured Sections
 - **Hero**: Split layout — copy left, 3D orbital image carousel right; hero orb animation, floating location chip, animated gradient orbs, subtle grid overlay
-- **About**: Full-screen diagonal photo panel — the founder/facilitator scene bleeds edge-to-edge on the left, cut by a 16% diagonal edge with a gold seam; the diagonal curtain wipes open on first view and the photo drifts diagonally on scroll, while the mission/values column stays in place. Stacks to a full-bleed diagonal-masked photo above the text on tablet/mobile
+- **About**: Full-screen diagonal photo panel — the founder/facilitator scene bleeds edge-to-edge on the left, cut by a diagonal edge with a gold seam; the diagonal curtain wipes open on first view, the diagonal outline then sweeps as you scroll, and the photo drifts aggressively behind it. The mission/values copy animates in from the right as the photo settles. Stacks to a full-bleed diagonal-masked photo above the text on tablet/mobile
 - **Projects**: 7/5 "feature + two stacked" grid; feature cards have photo media panel + navy/green/purple icon panels; mini-cards use inline SVG icons only; hover lifts card + expands shadow; modal reads `data-icon`/`data-tone`/`data-tag`/`data-details`
 - **News**: Photo-led cards with date/category chips (15 JUL, 22 JUL, 28 JUL), motion on hover (lift + shadow + img scale)
 - **Partners**: Wordmark badges (TechAid, Green Future, EduFirst, Code Nigeria) replacing grayscale logos; color on hover
