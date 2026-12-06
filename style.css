@@ -1409,6 +1409,22 @@ body.drawer-open { overflow: hidden; }
     transform: scale(1.07);
 }
 
+/* Subtle 3D tilt for the picture cards — motion only, static design untouched */
+.info-card.has-image .card-media,
+.value-card.has-image .card-media,
+.program-card.has-image .card-media,
+.news-card .news-media,
+.quote-card .card-media {
+    perspective: 1000px;
+}
+.info-card.has-image:hover .card-media,
+.value-card.has-image:hover .card-media,
+.program-card.has-image:hover .card-media,
+.news-card:hover .news-media,
+.quote-card:hover .card-media {
+    transform: perspective(1000px) rotateY(-7deg);
+}
+
 /* Quote cards carry their own top padding */
 .quote-card .card-media { margin: -34px -32px 16px; }
 .quote-card.has-image .quote-glyph {
